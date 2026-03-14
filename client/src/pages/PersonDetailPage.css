@@ -1,0 +1,337 @@
+/* Person Detail - Mission-control match screen */
+
+.person-detail-page {
+  padding-bottom: 2rem;
+  position: relative;
+}
+
+.person-detail-page::before {
+  content: '';
+  position: absolute;
+  top: -1.25rem;
+  left: -1.25rem;
+  right: -1.25rem;
+  height: 320px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(217, 70, 239, 0.1) 0%, rgba(139, 92, 246, 0.05) 35%, transparent 65%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.person-detail-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  gap: 0.4rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-cyan);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.person-detail-back:hover {
+  text-decoration: none;
+  color: #67e8f9;
+  transform: translateX(-3px);
+}
+
+.person-detail-not-found-message {
+  margin: 0.5rem 0 1rem;
+  color: var(--color-muted);
+  max-width: 28rem;
+}
+
+/* A. Profile card - glassmorphism */
+.person-detail-profile {
+  margin-bottom: 1.5rem;
+  padding: 1.85rem;
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-smooth);
+}
+
+.person-detail-profile:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.person-detail-name {
+  margin: 0 0 0.35rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+.person-detail-role {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+}
+
+.person-detail-country {
+  margin: 0.45rem 0 0.9rem;
+  font-size: 0.92rem;
+  color: var(--color-text-soft);
+}
+
+.person-detail-bio {
+  margin: 0 0 1.15rem;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.person-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.person-detail-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.42rem 0.9rem;
+  background: rgba(217, 70, 239, 0.15);
+  color: #e879f9;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(217, 70, 239, 0.25);
+}
+
+/* Cards */
+.person-detail-card {
+  margin-bottom: 1.4rem;
+  padding: 1.65rem;
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-smooth);
+}
+
+.person-detail-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.person-detail-match {
+  background: linear-gradient(135deg, rgba(217, 70, 239, 0.12) 0%, rgba(139, 92, 246, 0.08) 100%);
+  border-color: rgba(217, 70, 239, 0.35);
+  box-shadow: var(--shadow-glow-magenta);
+}
+
+.person-detail-icebreaker {
+  border-left: 5px solid var(--color-cyan);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.08) 0%, transparent 60%);
+}
+
+.person-detail-card-label {
+  margin: 0 0 1.05rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.person-detail-icon {
+  margin-right: 0.4rem;
+}
+
+/* B. Match pill - magenta glow */
+.person-detail-match-pill {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.5rem 1.2rem;
+  background: linear-gradient(135deg, var(--color-magenta) 0%, var(--color-violet) 100%);
+  color: #fff;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+  box-shadow: 0 0 24px var(--color-magenta-glow);
+}
+
+.person-detail-reasons {
+  margin: 0;
+  padding-left: 1.35rem;
+}
+
+.person-detail-reasons li {
+  margin-bottom: 0.68rem;
+  font-size: 0.98rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.person-detail-reasons li:last-child {
+  margin-bottom: 0;
+}
+
+/* C. Icebreaker */
+.person-detail-icebreakers {
+  margin: 0;
+  padding-left: 1.35rem;
+}
+
+.person-detail-icebreakers li {
+  margin-bottom: 0.68rem;
+  font-size: 0.98rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.person-detail-icebreakers li:last-child {
+  margin-bottom: 0;
+}
+
+/* D. Meeting time - cyan accent */
+.person-detail-meeting-time {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-cyan);
+  letter-spacing: -0.02em;
+}
+
+.person-detail-meeting-reason {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+/* E. Actions */
+.person-detail-toast {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-lime);
+  background: rgba(132, 204, 22, 0.15);
+  border: 1px solid rgba(132, 204, 22, 0.35);
+  border-radius: var(--radius-lg);
+  animation: personDetailToastIn 0.3s ease;
+}
+
+@keyframes personDetailToastIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.person-detail-meetup-status {
+  margin-bottom: 0.25rem;
+}
+
+.person-detail-meetup-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+}
+
+.person-detail-meetup-badge-pending {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.person-detail-meetup-badge-confirmed {
+  background: rgba(132, 204, 22, 0.2);
+  color: var(--color-lime);
+  border: 1px solid rgba(132, 204, 22, 0.4);
+}
+
+.person-detail-meetup-badge-declined {
+  background: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.person-detail-btn-meetup {
+  background: linear-gradient(135deg, var(--color-cyan) 0%, #0d9488 100%);
+  color: #0a0a12;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+}
+
+.person-detail-btn-meetup:hover {
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.45);
+}
+
+.person-detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.person-detail-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  gap: 0.5rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.95rem 1.5rem;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.person-detail-btn:hover {
+  transform: translateY(-2px);
+}
+
+.person-detail-btn-primary {
+  background: linear-gradient(135deg, var(--color-magenta) 0%, var(--color-violet) 100%);
+  color: #fff;
+  box-shadow: 0 0 24px var(--color-magenta-glow);
+}
+
+.person-detail-btn-primary:hover {
+  box-shadow: 0 0 32px var(--color-magenta-glow);
+}
+
+.person-detail-btn-primary.person-detail-btn-saved {
+  background: linear-gradient(135deg, var(--color-lime) 0%, #22c55e 100%);
+  color: #0a0a12;
+  box-shadow: var(--shadow-glow-lime);
+}
+
+.person-detail-btn-primary.person-detail-btn-saved:hover {
+  box-shadow: 0 0 36px var(--color-lime-glow);
+}
+
+@keyframes savePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.person-detail-btn-primary.person-detail-btn-just-saved {
+  animation: savePulse 0.35s ease;
+}
+
+.person-detail-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.person-detail-btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.person-detail-btn-secondary:hover {
+  text-decoration: none;
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+  border-color: rgba(217, 70, 239, 0.3);
+}

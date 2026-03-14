@@ -1,0 +1,190 @@
+/* Agenda - Neon Pulse premium event tiles */
+
+.agenda-page {
+  padding-bottom: 2rem;
+}
+
+.agenda-header {
+  margin-bottom: 1.9rem;
+}
+
+.agenda-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.agenda-subtitle {
+  margin: 0.45rem 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.agenda-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.agenda-timeline-item {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.agenda-time-marker {
+  flex-shrink: 0;
+  width: 4.25rem;
+  text-align: right;
+  padding-top: 0.4rem;
+}
+
+.agenda-time {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-cyan);
+  letter-spacing: -0.02em;
+}
+
+/* Session cards - glassmorphism premium tiles */
+.agenda-session-card {
+  flex: 1;
+  display: block;
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-xl);
+  padding: 1.55rem 1.65rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-fast);
+}
+
+.agenda-session-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(99, 102, 241, 0.3);
+  text-decoration: none;
+  color: inherit;
+}
+
+.agenda-session-card:active {
+  transform: translateY(-2px);
+}
+
+.agenda-session-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+.agenda-session-meta {
+  margin: 0 0 0.35rem;
+  font-size: 0.94rem;
+  color: var(--color-text-muted);
+}
+
+.agenda-session-speaker {
+  margin: 0 0 0.6rem;
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+.agenda-session-desc {
+  margin: 0 0 0.9rem;
+  font-size: 0.94rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.agenda-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.agenda-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.agenda-session-reason {
+  margin: 0.6rem 0 0;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.agenda-card-cta {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-cyan);
+  transition: color var(--transition-fast);
+}
+
+.agenda-session-card:hover .agenda-card-cta {
+  color: #67e8f9;
+}
+
+/* Badges - glowing */
+.agenda-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.38rem 0.8rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 0.95rem;
+}
+
+.agenda-badge-recommended,
+.agenda-badge-top-pick {
+  background: linear-gradient(135deg, var(--color-indigo) 0%, var(--color-violet) 100%);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+.agenda-badge-high-relevance {
+  background: linear-gradient(135deg, var(--color-violet) 0%, var(--color-magenta) 100%);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+.agenda-badge-networking {
+  background: linear-gradient(135deg, var(--color-cyan) 0%, #06b6d4 100%);
+  color: #0a0a12;
+  box-shadow: 0 0 20px var(--color-cyan-glow);
+}
+
+.agenda-badge-relevant {
+  background: rgba(99, 102, 241, 0.25);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+/* Networking session - cyan energy */
+.agenda-session-card.agenda-session-networking {
+  border-left: 5px solid var(--color-cyan);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.1) 0%, var(--color-surface) 60%);
+  box-shadow: 0 0 24px -8px var(--color-cyan-glow);
+}

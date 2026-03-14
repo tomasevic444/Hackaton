@@ -1,0 +1,266 @@
+/* My Plan - Lime-emerald rewarding collection */
+
+.my-plan-page {
+  padding-bottom: 2rem;
+}
+
+.my-plan-header {
+  margin-bottom: 1.9rem;
+}
+
+.my-plan-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.my-plan-subtitle {
+  margin: 0.45rem 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* Empty state */
+.my-plan-empty {
+  text-align: center;
+  padding: 2.85rem 1.85rem;
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.my-plan-empty-text {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.my-plan-empty-hint {
+  margin: 0.65rem 0 1.85rem;
+  font-size: 0.94rem;
+  color: var(--color-text-muted);
+}
+
+.my-plan-empty-actions {
+  display: flex;
+  gap: 0.9rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.my-plan-empty-btn {
+  min-height: var(--tap-target);
+  padding: 0.8rem 1.5rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--color-lime) 0%, #22c55e 100%);
+  color: #0a0a12;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.my-plan-empty-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-lime);
+  color: #0a0a12;
+  text-decoration: none;
+}
+
+.my-plan-empty-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.my-plan-empty-btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.my-plan-empty-btn-secondary:hover {
+  background: rgba(132, 204, 22, 0.15);
+  color: var(--color-lime);
+  border-color: rgba(132, 204, 22, 0.4);
+}
+
+/* Content - lime accent for saved */
+.my-plan-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.my-plan-section-label {
+  margin: 0 0 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.my-plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.my-plan-item {
+  display: block;
+  min-height: var(--tap-target);
+  padding: 1.2rem 1.5rem;
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-fast);
+}
+
+.my-plan-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(132, 204, 22, 0.3);
+  color: inherit;
+  text-decoration: none;
+}
+
+.my-plan-item:active {
+  transform: translateY(-1px);
+}
+
+.my-plan-item-session {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border-left: 4px solid var(--color-indigo);
+}
+
+.my-plan-item-person {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border-left: 4px solid var(--color-magenta);
+}
+
+.my-plan-item-meetup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-left: 4px solid var(--color-cyan);
+}
+
+.my-plan-meetup-badge {
+  align-self: flex-start;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+}
+
+.my-plan-meetup-badge-pending {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.my-plan-meetup-badge-confirmed {
+  background: rgba(132, 204, 22, 0.2);
+  color: var(--color-lime);
+  border: 1px solid rgba(132, 204, 22, 0.35);
+}
+
+.my-plan-meetup-badge-declined {
+  background: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.my-plan-meetup-note {
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* Incoming meetup requests */
+.my-plan-item-incoming {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border-left: 4px solid rgba(245, 158, 11, 0.6);
+}
+
+.my-plan-incoming-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.my-plan-incoming-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.my-plan-incoming-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.my-plan-incoming-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.my-plan-incoming-btn:hover {
+  transform: translateY(-1px);
+}
+
+.my-plan-incoming-accept {
+  background: linear-gradient(135deg, var(--color-lime) 0%, #22c55e 100%);
+  color: #0a0a12;
+}
+
+.my-plan-incoming-decline {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.my-plan-incoming-decline:hover {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.my-plan-item-time {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-cyan);
+}
+
+.my-plan-item-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.my-plan-item-meta {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}

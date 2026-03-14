@@ -1,0 +1,181 @@
+/* AI Mission Control - Atmospheric background system */
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Layer 1: Deep gradient base */
+.atmosphere-base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(30, 27, 75, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 60% at 80% 20%, rgba(67, 56, 202, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse 70% 50% at 20% 40%, rgba(34, 211, 238, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, #0a0a12 0%, #0d0d18 30%, #0a0a12 100%);
+}
+
+/* Layer 2: Blurred radial glow orbs */
+.atmosphere-orbs {
+  position: absolute;
+  inset: 0;
+}
+
+.atmosphere-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0;
+  animation: atmOrbDrift 18s ease-in-out infinite;
+}
+
+.atmosphere-strong .atmosphere-orb {
+  opacity: 0.5;
+}
+
+.atmosphere-light .atmosphere-orb {
+  opacity: 0.25;
+}
+
+.atmosphere-orb-1 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, transparent 70%);
+  top: -10%;
+  left: -5%;
+  animation-delay: 0s;
+}
+
+.atmosphere-orb-2 {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.35) 0%, transparent 70%);
+  top: 25%;
+  right: -8%;
+  animation-delay: -6s;
+}
+
+.atmosphere-orb-3 {
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.25) 0%, transparent 70%);
+  bottom: 15%;
+  left: 10%;
+  animation-delay: -12s;
+}
+
+@keyframes atmOrbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(15px, -20px) scale(1.05); }
+  66% { transform: translate(-10px, 15px) scale(0.98); }
+}
+
+/* Layer 3: SVG orbital / radar */
+.atmosphere-svg-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.atmosphere-strong .atmosphere-svg-layer {
+  opacity: 1;
+}
+
+.atmosphere-light .atmosphere-svg-layer {
+  opacity: 0.4;
+}
+
+.atmosphere-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140%;
+  height: 140%;
+  animation: atmSvgPulse 12s ease-in-out infinite;
+}
+
+@keyframes atmSvgPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* Layer 4: Grid overlay */
+.atmosphere-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0;
+}
+
+.atmosphere-strong .atmosphere-grid {
+  opacity: 1;
+}
+
+.atmosphere-light .atmosphere-grid {
+  opacity: 0.5;
+}
+
+/* Layer 5: Particles */
+.atmosphere-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.atmosphere-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  animation: atmParticleFloat 20s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.5s);
+  opacity: 0;
+}
+
+.atmosphere-particle:nth-child(1) { top: 8%; left: 12%; }
+.atmosphere-particle:nth-child(2) { top: 15%; left: 78%; }
+.atmosphere-particle:nth-child(3) { top: 28%; left: 22%; }
+.atmosphere-particle:nth-child(4) { top: 35%; left: 85%; }
+.atmosphere-particle:nth-child(5) { top: 48%; left: 8%; }
+.atmosphere-particle:nth-child(6) { top: 52%; left: 65%; }
+.atmosphere-particle:nth-child(7) { top: 62%; left: 35%; }
+.atmosphere-particle:nth-child(8) { top: 72%; left: 90%; }
+.atmosphere-particle:nth-child(9) { top: 82%; left: 18%; }
+.atmosphere-particle:nth-child(10) { top: 88%; left: 55%; }
+.atmosphere-particle:nth-child(11) { top: 22%; left: 48%; }
+.atmosphere-particle:nth-child(12) { top: 45%; left: 42%; }
+
+.atmosphere-strong .atmosphere-particle {
+  opacity: 0.6;
+}
+
+.atmosphere-light .atmosphere-particle {
+  opacity: 0.25;
+}
+
+@keyframes atmParticleFloat {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(8px, -12px); }
+  50% { transform: translate(-5px, 8px); }
+  75% { transform: translate(12px, 5px); }
+}
+
+/* Layer 6: Vignette */
+.atmosphere-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  opacity: 0.6;
+}

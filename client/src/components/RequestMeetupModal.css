@@ -1,0 +1,227 @@
+/* Request Meetup modal - bottom sheet */
+
+.request-meetup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: requestMeetupOverlayIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes requestMeetupOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.request-meetup-sheet {
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-3xl) var(--radius-3xl) 0 0;
+  width: 100%;
+  max-width: 600px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.5);
+  border-top: 1px solid var(--color-border);
+  animation: requestMeetupSheetIn 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes requestMeetupSheetIn {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.request-meetup-header {
+  position: relative;
+  padding: 1.65rem 1.25rem 1.15rem;
+  padding-top: calc(1.65rem + env(safe-area-inset-top, 0));
+  border-bottom: 1px solid var(--color-border);
+}
+
+.request-meetup-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.request-meetup-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.98rem;
+  color: var(--color-text-muted);
+}
+
+.request-meetup-close {
+  position: absolute;
+  top: 1.15rem;
+  right: 1rem;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: var(--color-surface);
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.request-meetup-close:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-cyan);
+}
+
+.request-meetup-body {
+  padding: 1.5rem 1.25rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0));
+}
+
+.request-meetup-slots {
+  margin-bottom: 1.35rem;
+}
+
+.request-meetup-slots-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.request-meetup-slots-hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+}
+
+.request-meetup-slot-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.6rem;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.request-meetup-slot-btn:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+  background: rgba(34, 211, 238, 0.06);
+}
+
+.request-meetup-slot-btn-selected {
+  border-color: var(--color-cyan);
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.request-meetup-slot-btn .request-meetup-time {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-cyan);
+  margin-bottom: 0.35rem;
+}
+
+.request-meetup-slot-btn .request-meetup-note {
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.request-meetup-field {
+  margin-bottom: 1.35rem;
+}
+
+.request-meetup-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.request-meetup-field textarea {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  resize: vertical;
+  min-height: 80px;
+  transition: border-color var(--transition-fast);
+}
+
+.request-meetup-field textarea:focus {
+  outline: none;
+  border-color: var(--color-cyan);
+}
+
+.request-meetup-field textarea::placeholder {
+  color: var(--color-text-soft);
+}
+
+.request-meetup-error {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  border-radius: var(--radius-md);
+}
+
+.request-meetup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.request-meetup-btn {
+  min-height: var(--tap-target);
+  padding: 0.95rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.request-meetup-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.request-meetup-btn-primary {
+  background: linear-gradient(135deg, var(--color-cyan) 0%, #0d9488 100%);
+  color: #0a0a12;
+}
+
+.request-meetup-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.request-meetup-btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.request-meetup-btn-secondary:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
